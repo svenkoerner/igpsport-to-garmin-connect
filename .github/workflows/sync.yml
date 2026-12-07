@@ -11,6 +11,16 @@ on:
         required: false
         default: "false"
         type: boolean
+      delete_after_sync:
+        description: "Delete each ride from iGPSport after successful sync"
+        required: false
+        default: "true"
+        type: boolean
+      delete_already_synced:
+        description: "Also delete rides on iGPSport already recorded in state.json"
+        required: false
+        default: "false"
+        type: boolean
       limit:
         description: "Number of recent activities to check per account"
         required: false
@@ -50,6 +60,12 @@ jobs:
           GARMIN_TOKENS_JSON: ${{ secrets.GARMIN_TOKENS_JSON }}
         run: |
           ARGS="--limit ${{ inputs.limit || '20' }}"
+          if [ "${{ inputs.delete_after_sync }}" != "false" ]; then
+            ARGS="$ARGS --delete-after-sync"
+          fi
+          if [ "${{ inputs.delete_already_synced }}" = "true" ]; then
+            ARGS="$ARGS --delete-already-synced"
+          fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             ARGS="$ARGS --dry-run"
           fi
