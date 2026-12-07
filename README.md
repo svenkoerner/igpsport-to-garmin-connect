@@ -74,4 +74,4 @@ python sync.py --delete-already-synced --limit 100
        "sven": "<base64-string-from-auth-only>"
      }
      ```
-3. The workflow in `.github/workflows/sync.yml` runs every 2 hours (`0 */2 * * *`) and can also be triggered manually via **Actions → Sync iGPSport to Garmin Connect → Run workflow**.
+3. The workflow in `.github/workflows/sync.yml` runs once a week (Monday 06:00 UTC, `0 6 * * 1`) and can also be triggered manually via **Actions → Sync iGPSport to Garmin Connect → Run workflow**.
