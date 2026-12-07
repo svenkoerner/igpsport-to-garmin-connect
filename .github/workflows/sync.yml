@@ -1,0 +1,56 @@
+name: Sync iGPSport to Garmin Connect
+
+on:
+  schedule:
+    # Run every 2 hours
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (list new rides without uploading)"
+        required: false
+        default: "false"
+        type: boolean
+      limit:
+        description: "Number of recent activities to check per account"
+        required: false
+        default: "20"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore sync state
+        uses: actions/cache@v4
+        with:
+          path: state.json
+          key: igpsport-sync-state-${{ github.run_id }}
+          restore-keys: |
+            igpsport-sync-state-
+
+      - name: Run iGPSport -> Garmin sync
+        env:
+          SYNC_ACCOUNTS_JSON: ${{ secrets.SYNC_ACCOUNTS_JSON }}
+          GARMIN_TOKENS_JSON: ${{ secrets.GARMIN_TOKENS_JSON }}
+        run: |
+          ARGS="--limit ${{ inputs.limit || '20' }}"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          python sync.py $ARGS

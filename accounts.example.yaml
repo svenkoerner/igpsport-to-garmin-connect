@@ -1,0 +1,26 @@
+# Copy this file to `accounts.yaml` and fill in your family's credentials.
+# NEVER commit `accounts.yaml` to Git!
+
+accounts:
+  - name: sven
+    igpsport:
+      username: "sven@example.com"
+      password: "your-igpsport-password"
+      region: "en" # "en" for app.igpsport.com (global), "zh" for app.zh.igpsport.com (China)
+    garmin:
+      email: "sven@example.com"
+      password: "your-garmin-password"
+      # Optional: Garmin device product ID to spoof for Training Load / VO2 Max.
+      # 4061 = Edge 840, 3843 = Edge 1040, 3122 = Edge 830, 3121 = Edge 530
+      product_id: 4061
+
+  # Add additional family members below:
+  # - name: partner
+  #   igpsport:
+  #     username: "partner@example.com"
+  #     password: "partner-igpsport-password"
+  #     region: "en"
+  #   garmin:
+  #     email: "partner@example.com"
+  #     password: "partner-garmin-password"
+  #     product_id: 4061

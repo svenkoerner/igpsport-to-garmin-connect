@@ -1,0 +1,6 @@
+requests>=2.31.0
+garminconnect>=0.2.22
+curl_cffi>=0.7.0
+fit-tool>=0.9.13
+PyYAML>=6.0.1
+python-dotenv>=1.0.0
