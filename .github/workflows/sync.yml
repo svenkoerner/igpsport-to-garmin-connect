@@ -1,13 +1,12 @@
 name: Sync iGPSport to Garmin Connect
 
 on:
-  schedule:
-    # Scheduled runs are disabled. To enable them:
-    # 1. Uncomment the cron line below and adjust it if needed.
-    # 2. Add SYNC_ACCOUNTS_JSON and GARMIN_TOKENS_JSON under Settings -> Secrets and variables -> Actions.
-    # 3. Enable Actions for this repository, then run the workflow once manually to verify the setup.
-    # Run once a week (Monday 06:00 UTC)
-    # - cron: "0 6 * * 1"
+  # Scheduled runs are disabled. To enable them:
+  # 1. Add a schedule block with a cron line, for example:
+  #    schedule:
+  #      - cron: "0 6 * * 1"
+  # 2. Add SYNC_ACCOUNTS_JSON and GARMIN_TOKENS_JSON under Settings -> Secrets and variables -> Actions.
+  # 3. Enable Actions for this repository, then run the workflow once manually to verify the setup.
   workflow_dispatch:
     inputs:
       dry_run:
